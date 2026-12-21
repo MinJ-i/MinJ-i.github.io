@@ -79,7 +79,7 @@ def page(fname, title, body, side, desc, crumb, toc=None):
   <div class="dots" aria-hidden="true"><i></i><i></i><i></i></div>
   <div class="prof">
     <div class="ava">{PHOTO(r)}</div>
-    <div class="who"><h1>{NAME}</h1><p class="role">Android · 데이터 · AWS</p></div>
+    <div class="who"><h1>{NAME}</h1><p class="role">Android · AWS · 데이터</p></div>
     <div class="pills"><a href="{GITHUB}" target="_blank" rel="noopener">GitHub</a><a href="mailto:{EMAIL}">Email</a></div>
   </div>
   <nav class="grp" aria-label="포트폴리오"><b>포트폴리오</b>
@@ -180,6 +180,16 @@ page("index.html", f"{NAME} · 신입 개발자 포트폴리오", f"""
 <h1 class="t">앱과 클라우드를 함께 다루는 신입 개발자 {NAME}입니다</h1>
 <p class="intro">맡은 기능이 잘 동작하는지 끝까지 확인하고, 막히는 부분은 원인을 좁혀 가며 고칩니다. Android 앱 세 개와 실시간 멀티플레이 웹 게임 하나를 팀과 함께 만들며 앱 화면, 데이터 가공, AWS 자원 관리까지 직접 다뤘습니다.</p>
 <hr>
+<p class="lbl">AWS로 해 본 것</p>
+<p>멋쟁이사자처럼 클라우드 엔지니어링 4기(2025.07 – 2026.01)에서 AWS를 배우고, 프로젝트에서 직접 다뤘습니다.</p>
+<dl class="kv">
+<div><dt>EKS · Kubernetes</dt><dd>자동화 명령어로 EKS 클러스터와 관련 자원을 생성·삭제하고, 게임 서버 코드를 고친 뒤 Pod를 삭제해 새 버전으로 갱신했습니다. <a href="projects/waguwagu.html#arch">waguwagu 인프라 보기</a></dd></div>
+<div><dt>RDS · Aurora</dt><dd>Aurora MySQL 기반 랭킹 기능을 개발·수정하고, DB 삭제 시 최종 스냅샷을 만들지 않도록 설정했습니다.</dd></div>
+<div><dt>S3 · Cognito</dt><dd>Android 앱에서 S3로 필기 파일을 저장·불러오고, Cognito로 로그인과 인증을 연동했습니다. <a href="projects/memorise.html">MEMORISE 보기</a></dd></div>
+<div><dt>자원 관리</dt><dd>자원 사이의 의존 관계에 맞춰 생성·삭제 순서를 지키고, 작업이 끝나면 사용한 자원을 정리했습니다.</dd></div>
+</dl>
+<p class="note">팀 프로젝트 waguwagu에서는 팀이 설계한 Route 53, CloudFront, ALB·NLB, VPC Peering, SQS, ECR, Secrets Manager, CloudWatch까지 포함한 멀티리전 구조 위에서 작업했습니다.</p>
+<hr>
 <p class="lbl">자주 듣는 질문</p>
 <div class="qa"><h3>어떤 개발을 해 왔나요?</h3><div class="a">
 <p><strong>Android 앱 개발</strong>을 가장 많이 했습니다. Kotlin과 Jetpack Compose로 혼밥 지도 앱, 손글씨 수식 필기 앱, 식재료 인식 냉장고 앱을 만들었고, 부트캠프에서는 <strong>실시간 멀티플레이 웹 게임</strong>의 서버 연결과 랭킹, AWS 환경 작업을 맡았습니다.</p></div></div>
@@ -269,7 +279,9 @@ detail(P["waguwagu"], "팀 프로젝트, 4명",
   ("문제","서버에서는 매칭이 완료됐지만 브라우저가 게임 화면으로 전환되지 않았습니다."),
   ("해결","팀과 함께 소켓 ID를 지정해 <code>match_found</code> 이벤트를 보내도록 수정했습니다."),
   ("결과","클라이언트가 매칭 완료 이벤트를 받고 게임 화면으로 넘어가는 것을 확인했습니다.")])),
- ("learned", "배운 점", '''<ul><li>자원 사이의 의존 관계에 따라 생성·삭제 순서가 달라진다는 점</li><li>EKS 클러스터와 그 안에서 실행되는 Pod의 차이</li><li>클러스터 전체 정리와 개별 Pod 관리 작업을 구분해 다루는 법</li></ul>'''),
+ ("learned", "배운 점", '''<p>자동화 명령어로 EKS 클러스터와 관련 자원을 직접 만들고 지우면서, AWS 자원은 서로 의존 관계가 있어 생성과 삭제에 정해진 순서가 있다는 것을 알게 됐습니다. 순서를 지키지 않으면 자원이 남거나 삭제가 멈출 수 있어서, 어떤 자원이 어떤 자원에 묶여 있는지부터 확인하게 됐습니다.</p>
+<p>게임 서버 코드를 고칠 때는 클러스터를 다시 만들지 않고 해당 Pod만 삭제해 새 버전으로 띄웠습니다. 이 작업을 반복하면서 EKS 클러스터와 그 안에서 실행되는 Pod가 어떻게 다른지, 클러스터 전체를 정리하는 일과 개별 Pod를 관리하는 일을 어떻게 나눠야 하는지 구분할 수 있게 됐습니다.</p>
+<p>작업이 끝난 뒤에는 클라우드 자원을 정리하고 DB 삭제 시 최종 스냅샷이 남지 않도록 설정했습니다. 클라우드에서는 만든 자원을 마지막까지 정리하는 것까지가 작업이라는 점을 배웠습니다.</p>'''),
  ])
 
 # ---------- HOLO ----------
@@ -322,7 +334,7 @@ detail(P["memorise"], "졸업작품, 3명",
  ("overview", "프로젝트 개요", '''<blockquote>손글씨 수식을 인식하고 계산까지 해 주는 필기 앱</blockquote>
 <p>메모 작성, PDF 불러오기와 필기, 파일 저장에 <strong>손글씨 수식 인식·계산</strong> 기능을 하나로 묶은 졸업작품입니다.</p>
 <dl class="kv"><div><dt>기간</dt><dd>2025.03 ~ 2025.06</dd></div><div><dt>인원</dt><dd>3명</dd></div></dl>''' +
-  gal([("mem-1.webp","노트 목록"),("mem-3.webp","메모 형식 선택"),("mem-5.webp","필기 도구"),("mem-6.webp","텍스트 입력"),("mem-7.webp","수식 인식 결과 (예시 화면)"),("mem-8.webp","계산기: 방정식 풀이"),("mem-10.webp","계산기: 수식 기록"),("mem-11.webp","이름 수정, PDF 저장")], 420)),
+  gal([("mem-1.webp","노트 목록"),("mem-3.webp","메모 형식 선택"),("mem-5.webp","필기 도구"),("mem-6.webp","텍스트 입력"),("mem-7.webp","수식 인식 결과"),("mem-8.webp","계산기: 방정식 풀이"),("mem-10.webp","계산기: 수식 기록"),("mem-11.webp","이름 수정, PDF 저장")], 420)),
  ("features", "주요 기능", table(["기능","설명"],[
   ["필기·메모","펜, 형광펜, 지우개와 색상으로 필기하고 텍스트를 함께 입력합니다."],
   ["PDF 필기","PDF를 불러와 문서 위에 바로 필기하고 PDF로 저장합니다."],
@@ -337,8 +349,7 @@ detail(P["memorise"], "졸업작품, 3명",
   ("문제","손글씨를 저장하고 다시 로그인하면 텍스트는 남아 있는데 손글씨만 보이지 않았습니다."),
   ("확인","저장된 JSON의 좌표를 출력해 손글씨 데이터가 남아 있음을 확인하고, 화면에 그리는 과정의 색상 처리를 점검했습니다."),
   ("해결","불러온 손글씨의 색상을 검정으로 고정하자 필기가 다시 표시됐습니다."),
-  ("남은 과제","사용자가 고른 색상을 그대로 복원하는 부분을 개선 과제로 남겼습니다.")]) +
-  '<p>이 과정에서 <strong>저장 여부와 화면 표시 여부를 나눠 확인하는 법</strong>을 익혔습니다.</p>'),
+  ("남은 과제","사용자가 고른 색상을 그대로 복원하는 부분을 개선 과제로 남겼습니다.")])),
  ])
 
 # ---------- 스마트 냉장고 ----------

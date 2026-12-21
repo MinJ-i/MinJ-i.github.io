@@ -17,8 +17,8 @@
 <aside class="side"><div class="in">
   <div class="dots" aria-hidden="true"><i></i><i></i><i></i></div>
   <div class="prof">
-    <div class="ava">MJ</div>
-    <div class="who"><h1>송민지</h1><p class="role">Android · 데이터 · AWS</p></div>
+    <div class="ava"><img src="img/profile.jpg" alt="송민지 프로필 사진"></div>
+    <div class="who"><h1>송민지</h1><p class="role">Android · AWS · 데이터</p></div>
     <div class="pills"><a href="https://github.com/MinJ-i" target="_blank" rel="noopener">GitHub</a><a href="mailto:smg12328@gmail.com">Email</a></div>
   </div>
   <nav class="grp" aria-label="포트폴리오"><b>포트폴리오</b>
@@ -37,6 +37,16 @@
 <p class="hello">안녕하세요,</p>
 <h1 class="t">앱과 클라우드를 함께 다루는 신입 개발자 송민지입니다</h1>
 <p class="intro">맡은 기능이 잘 동작하는지 끝까지 확인하고, 막히는 부분은 원인을 좁혀 가며 고칩니다. Android 앱 세 개와 실시간 멀티플레이 웹 게임 하나를 팀과 함께 만들며 앱 화면, 데이터 가공, AWS 자원 관리까지 직접 다뤘습니다.</p>
+<hr>
+<p class="lbl">AWS로 해 본 것</p>
+<p>멋쟁이사자처럼 클라우드 엔지니어링 4기(2025.07 – 2026.01)에서 AWS를 배우고, 프로젝트에서 직접 다뤘습니다.</p>
+<dl class="kv">
+<div><dt>EKS · Kubernetes</dt><dd>자동화 명령어로 EKS 클러스터와 관련 자원을 생성·삭제하고, 게임 서버 코드를 고친 뒤 Pod를 삭제해 새 버전으로 갱신했습니다. <a href="projects/waguwagu.html#arch">waguwagu 인프라 보기</a></dd></div>
+<div><dt>RDS · Aurora</dt><dd>Aurora MySQL 기반 랭킹 기능을 개발·수정하고, DB 삭제 시 최종 스냅샷을 만들지 않도록 설정했습니다.</dd></div>
+<div><dt>S3 · Cognito</dt><dd>Android 앱에서 S3로 필기 파일을 저장·불러오고, Cognito로 로그인과 인증을 연동했습니다. <a href="projects/memorise.html">MEMORISE 보기</a></dd></div>
+<div><dt>자원 관리</dt><dd>자원 사이의 의존 관계에 맞춰 생성·삭제 순서를 지키고, 작업이 끝나면 사용한 자원을 정리했습니다.</dd></div>
+</dl>
+<p class="note">팀 프로젝트 waguwagu에서는 팀이 설계한 Route 53, CloudFront, ALB·NLB, VPC Peering, SQS, ECR, Secrets Manager, CloudWatch까지 포함한 멀티리전 구조 위에서 작업했습니다.</p>
 <hr>
 <p class="lbl">자주 듣는 질문</p>
 <div class="qa"><h3>어떤 개발을 해 왔나요?</h3><div class="a">
