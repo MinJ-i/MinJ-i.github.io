@@ -79,7 +79,7 @@ def page(fname, title, body, side, desc, crumb, toc=None):
   <div class="dots" aria-hidden="true"><i></i><i></i><i></i></div>
   <div class="prof">
     <div class="ava">{PHOTO(r)}</div>
-    <div class="who"><h1>{NAME}</h1><p class="role">Android · AWS · 데이터</p></div>
+    <div class="who"><h1>{NAME}</h1><p class="role">Android · 데이터 · AWS</p></div>
     <div class="pills"><a href="{GITHUB}" target="_blank" rel="noopener">GitHub</a><a href="mailto:{EMAIL}">Email</a></div>
   </div>
   <nav class="grp" aria-label="포트폴리오"><b>포트폴리오</b>
@@ -180,16 +180,6 @@ page("index.html", f"{NAME} · 신입 개발자 포트폴리오", f"""
 <h1 class="t">앱과 클라우드를 함께 다루는 신입 개발자 {NAME}입니다</h1>
 <p class="intro">맡은 기능이 잘 동작하는지 끝까지 확인하고, 막히는 부분은 원인을 좁혀 가며 고칩니다. Android 앱 세 개와 실시간 멀티플레이 웹 게임 하나를 팀과 함께 만들며 앱 화면, 데이터 가공, AWS 자원 관리까지 직접 다뤘습니다.</p>
 <hr>
-<p class="lbl">AWS로 해 본 것</p>
-<p>멋쟁이사자처럼 클라우드 엔지니어링 4기(2025.07 – 2026.01)에서 AWS를 배우고, 프로젝트에서 직접 다뤘습니다.</p>
-<dl class="kv">
-<div><dt>EKS · Kubernetes</dt><dd>자동화 명령어로 EKS 클러스터와 관련 자원을 생성·삭제하고, 게임 서버 코드를 고친 뒤 Pod를 삭제해 새 버전으로 갱신했습니다. <a href="projects/waguwagu.html#arch">waguwagu 인프라 보기</a></dd></div>
-<div><dt>RDS · Aurora</dt><dd>Aurora MySQL 기반 랭킹 기능을 개발·수정하고, DB 삭제 시 최종 스냅샷을 만들지 않도록 설정했습니다.</dd></div>
-<div><dt>S3 · Cognito</dt><dd>Android 앱에서 S3로 필기 파일을 저장·불러오고, Cognito로 로그인과 인증을 연동했습니다. <a href="projects/memorise.html">MEMORISE 보기</a></dd></div>
-<div><dt>자원 관리</dt><dd>자원 사이의 의존 관계에 맞춰 생성·삭제 순서를 지키고, 작업이 끝나면 사용한 자원을 정리했습니다.</dd></div>
-</dl>
-<p class="note">팀 프로젝트 waguwagu에서는 팀이 설계한 Route 53, CloudFront, ALB·NLB, VPC Peering, SQS, ECR, Secrets Manager, CloudWatch까지 포함한 멀티리전 구조 위에서 작업했습니다.</p>
-<hr>
 <p class="lbl">자주 듣는 질문</p>
 <div class="qa"><h3>어떤 개발을 해 왔나요?</h3><div class="a">
 <p><strong>Android 앱 개발</strong>을 가장 많이 했습니다. Kotlin과 Jetpack Compose로 혼밥 지도 앱, 손글씨 수식 필기 앱, 식재료 인식 냉장고 앱을 만들었고, 부트캠프에서는 <strong>실시간 멀티플레이 웹 게임</strong>의 서버 연결과 랭킹, AWS 환경 작업을 맡았습니다.</p></div></div>
@@ -237,7 +227,7 @@ page("experience.html", f"경력 및 교육 · {NAME} 포트폴리오", """
 # ---------- waguwagu ----------
 detail(P["waguwagu"], "팀 프로젝트, 4명",
  [("GitHub 저장소", "https://github.com/orgs/ms-waguwagu/repositories")],
- "Backend · Frontend · DB Migration. WebSocket 연결, RDS 기반 랭킹 기능, EKS 자원 생성·삭제와 게임 서버 Pod 갱신",
+ "Backend · Frontend · DB Migration. WebSocket 게임 서버 연결, Redis 락 기반 매칭 중복 방지, 세션 복구 watchdog, 랭킹, CloudFormation·K8s 인프라 구성",
  [
  ("overview", "프로젝트 개요", '''<blockquote>팩맨을 바탕으로 최대 5명이 함께 즐기는 실시간 멀티플레이 웹 게임</blockquote>
 <p>멋쟁이사자처럼 클라우드 엔지니어링 4기 최종 프로젝트입니다. 기존 공개 코드는 고칠 범위가 커서 팀에서 게임을 <strong>새로 구현</strong>했고, 매칭 서버와 게임 서버를 분리해 실시간 매칭, 게임 진행, 결과 저장과 랭킹을 <strong>AWS 위에</strong> 구성했습니다.</p>
@@ -273,12 +263,34 @@ detail(P["waguwagu"], "팀 프로젝트, 4명",
 <div><dt>메트릭</dt><dd>게임 클러스터와 매칭 클러스터에 Prometheus를 각각 두고, Grafana에 데이터 소스 두 개로 연결했습니다.</dd></div>
 <div><dt>대시보드</dt><dd>클러스터 전체 CPU·메모리 사용률과 네임스페이스별(game, matching, agones-system, monitoring 등) 사용량을 30초마다 갱신해 봅니다.</dd></div>
 <div><dt>로그·추적</dt><dd>로그는 Loki, AWS 쪽 지표와 추적은 CloudWatch와 X-Ray로 확인합니다.</dd></div></dl>'''),
- ("role", "담당 작업", '''<h3>공동 개발</h3><ul><li>WebSocket 연결 기능을 개발하고 수정</li><li>RDS 기반 랭킹 기능을 개발하고 수정</li><li>매칭 서버와 게임 서버 코드를 팀원들과 함께 수정</li></ul>
-<h3>클라우드 환경 작업</h3><ul><li>AWS 자원 생성·삭제 자동화 작업에 공동 참여</li><li>자동화 명령어로 EKS 클러스터와 관련 자원을 생성·삭제</li><li>게임 서버 코드 수정 후 해당 Pod를 삭제해 새 버전으로 갱신</li><li>작업 종료 후 클라우드 자원을 정리하고, DB 삭제 시 최종 스냅샷을 만들지 않도록 설정</li></ul>'''),
- ("trouble", "문제 해결", case("매칭은 끝났는데 게임 화면으로 넘어가지 않는 문제",[
-  ("문제","서버에서는 매칭이 완료됐지만 브라우저가 게임 화면으로 전환되지 않았습니다."),
-  ("해결","팀과 함께 소켓 ID를 지정해 <code>match_found</code> 이벤트를 보내도록 수정했습니다."),
-  ("결과","클라이언트가 매칭 완료 이벤트를 받고 게임 화면으로 넘어가는 것을 확인했습니다.")])),
+ ("role", "담당 작업", '''<h3>실시간 통신과 게임 서버</h3>
+<dl class="kv">
+<div><dt>WebSocket</dt><dd>프론트엔드와 NestJS 게임 서버를 WebSocket으로 연결하고, 게임 엔진·맵·렌더러 코드를 나눠 서버 상태를 화면에 그리는 구조를 만들었습니다.</dd></div>
+<div><dt>매칭 → 게임</dt><dd>매칭 서버와 게임 서버 사이의 연결 흐름을 정리했습니다. 게임이 끝나면 게임 서버가 매칭 서버의 내부 API(<code>/internal/game-finished</code>)로 종료를 알리고, 같은 방의 종료 알림이 두 번 가지 않도록 막았습니다.</dd></div>
+<div><dt>로그인 유지</dt><dd>OAuth 로그인 상태를 게임 화면까지 유지하고, 게임이 끝난 뒤 플레이어 상태가 다시 대기로 돌아오도록 수정했습니다.</dd></div>
+<div><dt>랭킹</dt><dd>주간 랭킹 첫 버전을 DynamoDB로 만들고, 메인 화면에 주간 TOP 10을 보여 주는 화면을 구현했습니다. 이후 팀에서 RDS 기반으로 옮긴 랭킹 기능 수정에도 참여했습니다.</dd></div>
+<div><dt>게임 화면</dt><dd>점수, 타이머, 팩맨 입 애니메이션을 추가했습니다.</dd></div>
+</dl>
+<h3>AWS 인프라 (IaC)</h3>
+<dl class="kv">
+<div><dt>CloudFormation</dt><dd>매칭 VPC, 게임 서버 보안 그룹, 매칭 대기열·락용 ElastiCache(Valkey), DynamoDB, ECR, 운영용 RDS MySQL 템플릿을 작성했습니다.</dd></div>
+<div><dt>Kubernetes</dt><dd>EKS에 올릴 K8s 리소스와 운영 DB·SQS 설정을 구성하고, 매칭 서버용 내부 로드밸런서 서비스를 추가했습니다. DB 비밀번호는 Secrets Manager에서 받도록 맞췄습니다.</dd></div>
+<div><dt>생성·삭제 자동화</dt><dd>자원을 한 번에 지우는 destroy 스크립트를 추가하고, DB 삭제 시 최종 스냅샷이 남지 않도록 설정했습니다. 자동화 명령어로 EKS 클러스터와 관련 자원을 만들고 지웠습니다.</dd></div>
+<div><dt>배포 갱신</dt><dd>게임 서버 코드를 고친 뒤 해당 Pod를 삭제해 새 이미지로 다시 띄웠습니다.</dd></div>
+</dl>'''),
+ ("trouble", "문제 해결",
+  case("매칭 서버가 여러 개일 때 같은 플레이어가 중복 매칭되는 문제",[
+   ("상황","매칭 서버는 1초마다 대기열을 확인해 방을 만드는데, EKS에서 매칭 서버 Pod가 여러 개 뜨면 각 Pod가 같은 대기열을 동시에 처리할 수 있었습니다. 그러면 같은 플레이어가 두 방에 들어가거나 게임 서버가 중복으로 할당될 수 있었습니다."),
+   ("해결","Redis의 <code>SET NX EX</code>로 클러스터 전체에서 하나만 잡을 수 있는 리더 락을 만들었습니다. 락을 잡은 Pod만 매칭을 실행하고, TTL을 2초로 둬서 그 Pod가 죽어도 다른 Pod가 이어받도록 했습니다."),
+   ("결과","Pod 수와 관계없이 매칭 작업이 한 번에 한 곳에서만 실행되도록 정리했습니다.")]) +
+  case("게임이 비정상 종료되면 플레이어가 '게임 중' 상태에 묶이는 문제",[
+   ("상황","브라우저를 닫거나 게임 서버가 끊기면 종료 알림이 오지 않아, 플레이어 상태가 IN_GAME으로 남아 다시 매칭을 할 수 없었습니다."),
+   ("해결","게임 서버가 5초마다 매칭 서버로 heartbeat를 보내도록 하고, 매칭 서버에는 10초마다 세션을 훑는 watchdog을 추가했습니다. 30초 넘게 heartbeat가 없는 IN_GAME 세션은 IDLE로 되돌립니다. watchdog도 리더 락을 걸어 한 Pod에서만 돌게 했습니다."),
+   ("결과","게임이 끊긴 플레이어도 잠시 뒤 다시 매칭할 수 있게 됐습니다.")]) +
+  case("매칭은 끝났는데 게임 화면으로 넘어가지 않는 문제",[
+   ("상황","서버에서는 매칭이 완료됐지만 브라우저가 게임 화면으로 전환되지 않았습니다."),
+   ("해결","팀과 함께 소켓 ID를 지정해 <code>match_found</code> 이벤트를 보내도록 수정했습니다."),
+   ("결과","클라이언트가 매칭 완료 이벤트를 받고 게임 화면으로 넘어가는 것을 확인했습니다.")])),
  ("learned", "배운 점", '''<p>자동화 명령어로 EKS 클러스터와 관련 자원을 직접 만들고 지우면서, AWS 자원은 서로 의존 관계가 있어 생성과 삭제에 정해진 순서가 있다는 것을 알게 됐습니다. 순서를 지키지 않으면 자원이 남거나 삭제가 멈출 수 있어서, 어떤 자원이 어떤 자원에 묶여 있는지부터 확인하게 됐습니다.</p>
 <p>게임 서버 코드를 고칠 때는 클러스터를 다시 만들지 않고 해당 Pod만 삭제해 새 버전으로 띄웠습니다. 이 작업을 반복하면서 EKS 클러스터와 그 안에서 실행되는 Pod가 어떻게 다른지, 클러스터 전체를 정리하는 일과 개별 Pod를 관리하는 일을 어떻게 나눠야 하는지 구분할 수 있게 됐습니다.</p>
 <p>작업이 끝난 뒤에는 클라우드 자원을 정리하고 DB 삭제 시 최종 스냅샷이 남지 않도록 설정했습니다. 클라우드에서는 만든 자원을 마지막까지 정리하는 것까지가 작업이라는 점을 배웠습니다.</p>'''),
