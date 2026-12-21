@@ -184,7 +184,7 @@ page("index.html", f"{NAME} · 신입 개발자 포트폴리오", f"""
 <div class="qa"><h3>어떤 개발을 해 왔나요?</h3><div class="a">
 <p><strong>Android 앱 개발</strong>을 가장 많이 했습니다. Kotlin과 Jetpack Compose로 혼밥 지도 앱, 손글씨 수식 필기 앱, 식재료 인식 냉장고 앱을 만들었고, 부트캠프에서는 <strong>실시간 멀티플레이 웹 게임</strong>의 서버 연결과 랭킹, AWS 환경 작업을 맡았습니다.</p></div></div>
 <div class="qa"><h3>문제가 생기면 어떻게 접근하나요?</h3><div class="a">
-<p><strong>데이터가 있는지와 화면에 보이는지를 나눠서 확인</strong>합니다. 다시 로그인하면 손글씨가 사라지는 문제를 만났을 때, 저장된 JSON 좌표를 출력해 데이터가 남아 있음을 먼저 확인하고 그리는 과정의 색상 처리를 고쳤습니다.</p></div></div>
+<p>먼저 <strong>로그를 읽고, 잘 동작하던 이전 코드와 지금 코드를 비교</strong>해 어디서 달라졌는지 찾습니다. 원인을 찾으면 어떤 문제였고 어떻게 고쳤는지 트러블슈팅으로 정리해 둡니다. 그래서 다른 프로젝트에서 같은 문제를 만나도 당황하지 않고 바로 대응할 수 있도록 하고 있습니다.</p></div></div>
 <div class="qa"><h3>팀에서는 어떤 역할을 맡았나요?</h3><div class="a">
 <p>waguwagu에서는 <strong>Backend · Frontend · DB Migration</strong>을 맡아 WebSocket 연결과 랭킹 기능을 개발했고, MEMORISE에서는 <strong>앱 전체 구조</strong>를 잡고 S3·Cognito를 연동했습니다.</p></div></div>
 <div class="qa"><h3>클라우드는 어디까지 다뤄 봤나요?</h3><div class="a">
