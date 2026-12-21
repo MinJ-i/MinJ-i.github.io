@@ -13,14 +13,14 @@ PROJECTS = [
          type="공모전 제출작, 2명", thumb="holo-1.webp",
          summary="가게별 혼밥 정보를 지도에서 보여 주는 Android 앱",
          tags=["Kotlin", "Jetpack Compose", "Naver Maps", "Retrofit", "Firebase", "Gemini", "Python"]),
-    dict(slug="waguwagu", color="var(--amber)", title="waguwagu", ko="와구와구", per="25.12 — 26.01",
-         type="부트캠프 팀 프로젝트, 4명", thumb="wagu-1.webp",
-         summary="최대 5명이 함께 즐기는 팩맨 기반 실시간 멀티플레이 웹 게임",
-         tags=["NestJS", "Socket.IO", "Redis(Valkey)", "DynamoDB", "RDS MySQL", "CloudFormation", "Amazon EKS", "Kubernetes"]),
     dict(slug="memorise", color="var(--blue)", title="MEMORISE", ko="메모라이즈", per="25.03 — 25.06",
          type="졸업작품, 3명", thumb="mem-7.webp",
          summary="손글씨 수식을 인식하고 계산까지 해 주는 Android 필기 앱",
          tags=["Kotlin", "ML Kit", "Mathpix API", "SymPy", "Amazon S3", "Amazon Cognito"]),
+    dict(slug="waguwagu", color="var(--amber)", title="waguwagu", ko="와구와구", per="25.12 — 26.01",
+         type="부트캠프 팀 프로젝트, 4명", thumb="wagu-1.webp",
+         summary="최대 5명이 함께 즐기는 팩맨 기반 실시간 멀티플레이 웹 게임",
+         tags=["NestJS", "Socket.IO", "Redis(Valkey)", "DynamoDB", "RDS MySQL", "CloudFormation", "Amazon EKS", "Kubernetes"]),
     dict(slug="fridge", color="var(--green)", title="모바일 스마트 냉장고", ko="SmartFridge", per="24.09 — 24.12",
          type="캡스톤, 4명", thumb="fr-3.webp",
          summary="사진으로 식재료를 등록하고 가진 재료로 레시피를 추천하는 Android 앱",
@@ -120,9 +120,9 @@ def PHOTO(r):
 
 
 FEATURED = [
- ("waguwagu", "wagu-4.webp", "Backend · Frontend · DB Migration", "Redis 락으로 여러 Pod의 중복 매칭을 막고, heartbeat와 watchdog으로 끊긴 플레이어 세션을 복구했습니다. 매칭 VPC·RDS·ElastiCache 등을 CloudFormation으로 작성했습니다."),
  ("holo", "holo-1.webp", "Android 앱 · 공공데이터 가공", "음식점 인허가 CSV를 Python으로 정제하고 좌표를 변환해 지도에 올렸고, 면적·지하철 혼잡도·카테고리로 혼밥 점수를 계산했습니다."),
  ("memorise", "mem-7.webp", "Android 앱 구조 · S3·Cognito 연동", "Kotlin으로 앱 구조를 잡고 PDF 필기와 파일 관리를 만들었으며, S3 저장과 Cognito 로그인을 연동했습니다."),
+ ("waguwagu", "wagu-4.webp", "Backend · Frontend · DB Migration", "Redis 락으로 여러 Pod의 중복 매칭을 막고, heartbeat와 watchdog으로 끊긴 플레이어 세션을 복구했습니다. 매칭 VPC·RDS·ElastiCache 등을 CloudFormation으로 작성했습니다."),
 ]
 def feat():
     out = []
@@ -190,8 +190,8 @@ P = {p["slug"]: p for p in PROJECTS}
 # ---------- 소개 ----------
 page("index.html", f"{NAME} · 신입 개발자 포트폴리오", f"""
 <p class="hello">안녕하세요,</p>
-<h1 class="t">앱과 클라우드를 함께 다루는 신입 개발자 {NAME}입니다</h1>
-<p class="intro">맡은 기능이 잘 동작하는지 끝까지 확인하고, 막히는 부분은 원인을 좁혀 가며 고칩니다. Android 앱 세 개와 실시간 멀티플레이 웹 게임 하나를 팀과 함께 만들며 앱 화면, 데이터 가공, AWS 자원 관리까지 직접 다뤘습니다.</p>
+<h1 class="t">Android 앱을 만드는 신입 개발자 {NAME}입니다</h1>
+<p class="intro">맡은 기능이 잘 동작하는지 끝까지 확인하고, 막히는 부분은 원인을 좁혀 가며 고칩니다. Kotlin으로 Android 앱 세 개를 팀과 함께 만들며 지도·공공데이터 연동, 손글씨 수식 인식, S3·Cognito 연동처럼 앱 화면 뒤의 데이터와 서버 연결까지 직접 다뤘습니다. 부트캠프에서는 실시간 게임 서버와 AWS 인프라 작업도 맡았습니다.</p>
 <hr>
 <p class="lbl">대표 프로젝트</p>
 {feat()}
@@ -202,7 +202,7 @@ page("index.html", f"{NAME} · 신입 개발자 포트폴리오", f"""
 <div class="qa"><h3>문제가 생기면 어떻게 접근하나요?</h3><div class="a">
 <p>먼저 <strong>로그를 읽고, 잘 동작하던 이전 코드와 지금 코드를 비교</strong>해 어디서 달라졌는지 찾습니다. 원인을 찾으면 어떤 문제였고 어떻게 고쳤는지 트러블슈팅으로 정리해 둡니다. 그래서 다른 프로젝트에서 같은 문제를 만나도 당황하지 않고 바로 대응할 수 있도록 하고 있습니다.</p></div></div>
 <div class="qa"><h3>팀에서는 어떤 역할을 맡았나요?</h3><div class="a">
-<p>waguwagu에서는 <strong>Backend · Frontend · DB Migration</strong>을 맡아 WebSocket 연결과 랭킹 기능을 개발했고, MEMORISE에서는 <strong>앱 전체 구조</strong>를 잡고 S3·Cognito를 연동했습니다.</p></div></div>
+<p>MEMORISE에서는 <strong>앱 전체 구조</strong>를 잡고 S3·Cognito를 연동했고, HOLO in Seoul에서는 지도·검색 화면과 공공데이터 가공을 맡았습니다. waguwagu에서는 <strong>Backend · Frontend · DB Migration</strong>을 맡아 WebSocket 연결과 랭킹 기능을 개발했습니다.</p></div></div>
 <div class="qa"><h3>클라우드는 어디까지 다뤄 봤나요?</h3><div class="a">
 <p>waguwagu에서 매칭 VPC, 보안 그룹, ElastiCache, DynamoDB, ECR, RDS를 <strong>CloudFormation 템플릿으로 작성</strong>하고, EKS에 올릴 K8s 리소스를 구성했습니다. 매칭 서버 Pod가 여러 개일 때 생기는 중복 매칭은 Redis 락으로 막았습니다.</p></div></div>
 <hr>
@@ -214,7 +214,7 @@ page("index.html", f"{NAME} · 신입 개발자 포트폴리오", f"""
  ["파일 저장·인증","Amazon S3, Amazon Cognito","파일 저장·불러오기, 로그인·인증 연동"],
  ["클라우드 환경","Amazon EKS, Kubernetes","클러스터 생성·삭제, 게임 서버 Pod 관리"],
  ["공동 개발","WebSocket, RDS / Aurora MySQL","서버 연결, 랭킹 기능 개발과 수정"]])}
-""", "about", "Android 개발, 데이터 처리, AWS 환경 작업을 경험한 신입 개발자 송민지의 포트폴리오", "소개")
+""", "about", "Android 앱 개발을 중심으로 데이터 처리와 AWS 작업을 경험한 신입 개발자 송민지의 포트폴리오", "소개")
 
 # ---------- 프로젝트 목록 ----------
 page("projects.html", f"프로젝트 · {NAME} 포트폴리오", f"""
@@ -235,8 +235,8 @@ page("experience.html", f"교육 및 활동 · {NAME} 포트폴리오", """
 -->
 <p class="sec">PROJECTS</p>
 <div class="ent"><div class="per">2026</div><div><h3><a href="projects/holo.html">HOLO in Seoul</a></h3><p>서울 열린데이터광장 공모전 제출작 · 2인</p></div></div>
-<div class="ent"><div class="per">25.12 — 26.01</div><div><h3><a href="projects/waguwagu.html">waguwagu</a></h3><p>멋쟁이사자처럼 클라우드 4기 최종 프로젝트 · 4인</p></div></div>
 <div class="ent"><div class="per">25.03 — 25.06</div><div><h3><a href="projects/memorise.html">MEMORISE</a></h3><p>컴퓨터공학과 졸업작품 · 3인</p></div></div>
+<div class="ent"><div class="per">25.12 — 26.01</div><div><h3><a href="projects/waguwagu.html">waguwagu</a></h3><p>멋쟁이사자처럼 클라우드 4기 최종 프로젝트 · 4인</p></div></div>
 <div class="ent"><div class="per">24.09 — 24.12</div><div><h3><a href="projects/fridge.html">모바일 스마트 냉장고</a></h3><p>캡스톤 · 4인</p></div></div>
 """, "exp", "송민지의 학력, 교육, 프로젝트 이력", "교육 및 활동")
 
