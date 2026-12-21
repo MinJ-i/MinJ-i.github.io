@@ -191,3 +191,15 @@ dialog::backdrop{background:rgba(8,10,14,.88)}
 dialog img{max-width:96vw;max-height:86vh;border-radius:10px;margin:auto}
 dialog p{color:#fff;text-align:center;margin:10px 0 0;font-size:15px}
 dialog .x{position:fixed;top:14px;right:14px;width:44px;height:44px;border-radius:50%;border:0;background:#fff;color:#111;font-size:22px;cursor:pointer}
+
+/* 대표 프로젝트 */
+.feats{display:grid;gap:14px}
+.feat{display:grid;grid-template-columns:150px minmax(0,1fr);gap:20px;padding:14px;border:1px solid var(--line);border-radius:14px;color:inherit;transition:border-color .15s,background .15s}
+.feat:hover{border-color:var(--acc);background:var(--card);text-decoration:none}
+.feat .fimg{aspect-ratio:4/3;border-radius:10px;overflow:hidden;background:var(--card);border:1px solid var(--line)}
+.feat .fimg img{width:100%;height:100%;object-fit:cover;object-position:top}
+.feat .per{font-size:13px;color:var(--soft)}
+.feat h3{font-size:17px!important;margin:2px 0 2px!important}
+.feat .frole{font-size:13.5px;color:var(--acc);font-weight:700;margin:0 0 6px}
+.feat p{font-size:14.5px;margin:0;line-height:1.7}
+@media(max-width:600px){.feat{grid-template-columns:96px minmax(0,1fr);gap:14px;padding:12px}}
