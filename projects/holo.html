@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>HOLO in Seoul · 송민지 포트폴리오</title>
+<meta name="claude:search" content="신입 개발자 송민지의 포트폴리오 사이트입니다. 밝은 창 모양 안에 왼쪽 프로필·메뉴 사이드바와 오른쪽 본문이 있는 기술 블로그 형식이며, 소개와 자주 듣는 질문, 프로젝트 목록과 목차가 있는 상세 페이지, 경력 및 교육 페이지를 오갈 수 있습니다.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="description" content="가게별 혼밥 정보를 지도에서 보여 주는 Android 앱">
+<meta property="og:title" content="HOLO in Seoul · 송민지 포트폴리오">
+<meta property="og:description" content="가게별 혼밥 정보를 지도에서 보여 주는 Android 앱">
+<link href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" rel="stylesheet">
+<link href="../style.css" rel="stylesheet">
+</head>
+<body>
+<div class="win">
+<aside class="side"><div class="in">
+  <div class="dots" aria-hidden="true"><i></i><i></i><i></i></div>
+  <div class="prof">
+    <div class="ava">MJ</div>
+    <div class="who"><h1>송민지</h1><p class="role">Android · 데이터 · AWS</p></div>
+    <div class="pills"><a href="https://github.com/MinJ-i" target="_blank" rel="noopener">GitHub</a><a href="mailto:smg12328@gmail.com">Email</a></div>
+  </div>
+  <nav class="grp" aria-label="포트폴리오"><b>포트폴리오</b>
+    <a href="../index.html"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg>소개</a>
+    <a href="../projects.html"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6.5A1.5 1.5 0 0 1 4.5 5H9l2 2h8.5A1.5 1.5 0 0 1 21 8.5v9A1.5 1.5 0 0 1 19.5 19h-15A1.5 1.5 0 0 1 3 17.5z"/></svg>프로젝트<small>4</small></a>
+    <a href="../experience.html"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5h6v2"/></svg>경력 및 교육</a>
+  </nav>
+  <nav class="grp" aria-label="프로젝트"><b>프로젝트</b><a href="../projects/holo.html" class="on" aria-current="page"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="2.5" width="10" height="19" rx="2"/><path d="M11 18h2"/></svg>HOLO in Seoul</a><a href="../projects/waguwagu.html"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="7" width="19" height="11" rx="4"/><path d="M7 11v3M5.5 12.5h3M15.5 12h.01M18 13.5h.01"/></svg>waguwagu</a><a href="../projects/memorise.html"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="2.5" width="10" height="19" rx="2"/><path d="M11 18h2"/></svg>MEMORISE</a><a href="../projects/fridge.html"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="2.5" width="10" height="19" rx="2"/><path d="M11 18h2"/></svg>모바일 스마트 냉장고</a></nav>
+  <nav class="mnav" aria-label="메뉴"><a href="../index.html">소개</a><a href="../projects.html">프로젝트</a><a href="../experience.html">경력 및 교육</a><a href="../projects/holo.html" class="on">HOLO in Seoul</a><a href="../projects/waguwagu.html">waguwagu</a><a href="../projects/memorise.html">MEMORISE</a><a href="../projects/fridge.html">모바일 스마트 냉장고</a></nav>
+</div></aside>
+<div class="page">
+  <div class="bar"><button type="button" data-h="-1" aria-label="뒤로">‹</button><button type="button" data-h="1" aria-label="앞으로">›</button><span>프로젝트</span></div>
+  <div class="body" id="top">
+    <main class="main">
+<a class="back" href="../projects.html">← Projects</a>
+<h1 class="t">HOLO in Seoul (혼밥 지도)</h1>
+<p class="meta"><span>공모전 제출작, 2명</span><span>2026</span></p>
+<ul class="tags"><li>Kotlin</li><li>Jetpack Compose</li><li>Naver Maps</li><li>Retrofit</li><li>Firebase</li><li>Gemini</li><li>Python</li></ul>
+<hr style="margin:22px 0">
+<div class="go"><b>바로가기</b><a href="https://github.com/HOLO-in-Seoul/holo-seoul-project" target="_blank" rel="noopener">GitHub 저장소</a></div>
+<p class="mine"><strong>맡은 일:</strong> 지도 검색·카테고리 필터 등 주요 앱 기능, 음식점 공공데이터 가공, 혼밥 점수 로직, Gemini 챗봇 연결, Google Play 배포</p>
+<hr>
+<h2 id="overview" class="first">프로젝트 개요</h2><blockquote>혼자 밥 먹을 곳을 찾는 사람을 위한 혼밥 지도</blockquote>
+<p>음식점 <strong>공공데이터</strong>와 지도 검색을 연결하고, 가게마다 <strong>혼밥 점수</strong>를 계산해 보여 주는 앱입니다. 서울 열린데이터광장 공모전에 제출하고 Google Play 내부 테스트 트랙으로 배포했습니다.</p>
+<dl class="kv"><div><dt>기간</dt><dd>2026</dd></div><div><dt>인원</dt><dd>2명</dd></div><div><dt>배포</dt><dd>Google Play 내부 테스트</dd></div></dl><div class="gal" style="--h:420px"><div class="nav"><button type="button" data-d="-1" aria-label="이전 화면">‹</button><button type="button" data-d="1" aria-label="다음 화면">›</button></div><div class="row"><figure><img src="../img/holo-1.webp" alt="혼밥 지도와 카테고리 필터" loading="lazy"><figcaption>혼밥 지도와 카테고리 필터</figcaption></figure><figure><img src="../img/holo-2.webp" alt="동네 기준 식당 검색" loading="lazy"><figcaption>동네 기준 식당 검색</figcaption></figure><figure><img src="../img/holo-3.webp" alt="Gemini 메뉴 추천 챗봇" loading="lazy"><figcaption>Gemini 메뉴 추천 챗봇</figcaption></figure><figure><img src="../img/holo-5.webp" alt="가게 상세: 혼밥 점수와 시간대별 혼잡도" loading="lazy"><figcaption>가게 상세: 혼밥 점수와 시간대별 혼잡도</figcaption></figure><figure><img src="../img/holo-6.webp" alt="혼밥 리뷰 남기기" loading="lazy"><figcaption>혼밥 리뷰 남기기</figcaption></figure><figure><img src="../img/holo-4.webp" alt="지도에서 가게 정보 보기" loading="lazy"><figcaption>지도에서 가게 정보 보기</figcaption></figure></div></div><h2 id="features">주요 기능</h2><table class="stack"><thead><tr><th>기능</th><th>설명</th></tr></thead><tbody><tr><td>혼밥 지도</td><td>지도에서 식당을 혼밥 난이도별 마커로 보여 주고 카테고리로 거릅니다.</td></tr><tr><td>동네 검색</td><td>지도 위치의 구·동 이름으로 검색해 그 동네 식당을 찾습니다.</td></tr><tr><td>혼밥 점수</td><td>가게 면적, 지하철 혼잡도, 음식 카테고리로 점수를 계산합니다.</td></tr><tr><td>메뉴 추천 챗봇</td><td>Gemini로 상황에 맞는 메뉴를 추천합니다.</td></tr><tr><td>혼밥 리뷰</td><td>가게별 혼밥 경험을 별점과 글로 남깁니다.</td></tr></tbody></table><h2 id="stack">기술 스택</h2><table class="stack"><thead><tr><th>분야</th><th>기술</th></tr></thead><tbody><tr><td>앱 개발</td><td>Kotlin, Jetpack Compose, Android Studio</td></tr><tr><td>지도·검색</td><td>Naver Maps SDK, Naver Local API, NCP Geocoding / Reverse Geocoding</td></tr><tr><td>API 통신</td><td>Retrofit</td></tr><tr><td>인증·DB</td><td>Firebase Auth, Firestore</td></tr><tr><td>AI 챗봇</td><td>Gemini 2.5 Flash</td></tr><tr><td>데이터 처리</td><td>Python, csv, pyproj</td></tr><tr><td>공공데이터</td><td>서울시 음식점 인허가 데이터, 서울교통공사 지하철 혼잡도 CSV</td></tr><tr><td>배포</td><td>Google Play 내부 테스트</td></tr></tbody></table><h2 id="data">음식점 데이터 처리</h2><p>Python으로 음식점 인허가 CSV를 정리하고 지도에서 쓸 수 있는 형태로 가공했습니다.</p>
+<ol class="flow"><li>CSV 인코딩과 행 구조 확인</li><li>쉼표가 섞인 면적 값을 숫자로 변환</li><li>영업 상태와 좌표 유효성으로 필터링</li><li>pyproj로 TM 좌표를 WGS84 위도·경도로 변환</li><li>서울 범위를 벗어난 좌표 제외</li><li>가게명과 좌표로 검색 결과와 연결</li></ol>
+<p class="note">오류 바이트를 건너뛰며 일부 정보가 빠졌을 수 있어, 원본 데이터와 대조하는 작업을 다음 과제로 남겼습니다.</p><h2 id="score">혼밥 점수 계산</h2><p>가게 면적, 시간대별 지하철 혼잡도, 음식 카테고리를 각각 0~5점으로 환산해 가중 합산했습니다. 리뷰가 없을 때의 가중치는 다음과 같습니다.</p>
+<div class="bars"><div class="bar"><span>공간 쾌적함</span><div><span style="width:45%"></span></div><b>45%</b></div>
+<div class="bar"><span>교통 혼잡도</span><div><span style="width:35%"></span></div><b>35%</b></div>
+<div class="bar"><span>음식 카테고리</span><div><span style="width:20%"></span></div><b>20%</b></div></div>
+<p class="note">정해 둔 규칙으로 계산한 점수이며 실제 만족도를 검증한 값은 아닙니다. 리뷰 유무에 따라 가중치를 바꾸는 구조까지 설계했고, 리뷰 기반 점수 연동은 다음 과제로 남겼습니다.</p><h2 id="role">담당 작업</h2><ul><li>지도 검색창, 카테고리 필터 등 주요 앱 기능 구현</li><li>DB 연동</li><li>음식점 인허가 데이터를 가공해 검색 결과와 연결</li><li>혼밥 점수 계산 로직 구현</li><li>Gemini 메뉴 추천 챗봇 화면과 API 연결</li><li>Google Play 내부 테스트 트랙으로 배포</li></ul><h2 id="trouble">문제 해결</h2><h3>지도 중심으로 검색하면 다른 동네 식당이 나오는 문제</h3><dl class="kv"><div><dt>문제</dt><dd>지도 중심 좌표만으로 검색하니 의도한 동네와 다른 결과가 나왔습니다.</dd></div><div><dt>해결</dt><dd>역지오코딩으로 구·동 이름을 얻어 ‘동네명 + 검색어’로 검색하고, 결과를 거리순으로 정리해 상위 5개를 인허가 데이터와 매칭했습니다.</dd></div><div><dt>확인</dt><dd>안정 버전 ViewModel로 되돌린 뒤 로그로 동네별 검색 결과를 확인했습니다.</dd></div></dl><h3>CSV 인코딩 오류와 좌표계 차이</h3><dl class="kv"><div><dt>문제</dt><dd>CSV 인코딩 오류가 나고, <code>1,299.92</code>처럼 쉼표가 들어간 면적 값과 지도에서 쓸 수 없는 TM 좌표가 섞여 있었습니다.</dd></div><div><dt>해결</dt><dd>인코딩 오류를 처리하고 면적 값을 숫자로 바꿨습니다. 컬럼이 부족한 행은 제외하고 TM 좌표를 WGS84로 변환했습니다.</dd></div><div><dt>결과</dt><dd>서울 범위 안의 좌표만 남겨 지도에 올렸습니다.</dd></div></dl><h3>지도 마커 갱신과 NCP 인증 오류</h3><dl class="kv"><div><dt>문제</dt><dd>마커 표시가 불안정했고, Geocoding 호출에서 NCP 인증 오류가 났습니다.</dd></div><div><dt>해결</dt><dd>마커 상태를 StateFlow로 관리하도록 바꾸고, Geocoding용 Retrofit 인터페이스를 분리해 Base URL을 고쳤습니다.</dd></div></dl>
+    <div class="foot">© 2026 송민지</div>
+    </main>
+    <nav class="toc" aria-label="목차"><b>목차</b><ol><li><a href="#overview">프로젝트 개요</a></li><li><a href="#features">주요 기능</a></li><li><a href="#stack">기술 스택</a></li><li><a href="#data">음식점 데이터 처리</a></li><li><a href="#score">혼밥 점수 계산</a></li><li><a href="#role">담당 작업</a></li><li><a href="#trouble">문제 해결</a></li></ol><a class="up" href="#top">↑ 맨 위로</a></nav>
+  </div>
+</div>
+</div>
+<dialog id="zoom"><button class="x" type="button" aria-label="닫기">×</button><img alt=""><p></p></dialog>
+<script src="../site.js"></script>
+</body>
+</html>
