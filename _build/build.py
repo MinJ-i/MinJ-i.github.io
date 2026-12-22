@@ -13,14 +13,14 @@ PROJECTS = [
          type="공모전 제출작, 2명", thumb="holo-1.webp",
          summary="가게별 혼밥 정보를 지도에서 보여 주는 Android 앱",
          tags=["Kotlin", "Jetpack Compose", "Naver Maps", "Retrofit", "Firebase", "Gemini", "Python"]),
-    dict(slug="memorise", color="var(--blue)", title="MEMORISE", ko="메모라이즈", per="25.03 — 25.06",
-         type="졸업작품, 3명", thumb="mem-7.webp",
-         summary="손글씨 수식을 인식하고 계산까지 해 주는 Android 필기 앱",
-         tags=["Kotlin", "ML Kit", "Mathpix API", "SymPy", "Amazon S3", "Amazon Cognito"]),
     dict(slug="waguwagu", color="var(--amber)", title="waguwagu", ko="와구와구", per="25.12 — 26.01",
          type="부트캠프 팀 프로젝트, 4명", thumb="wagu-1.webp",
          summary="최대 5명이 함께 즐기는 팩맨 기반 실시간 멀티플레이 웹 게임",
          tags=["NestJS", "Socket.IO", "Redis(Valkey)", "DynamoDB", "RDS MySQL", "CloudFormation", "Amazon EKS", "Kubernetes"]),
+    dict(slug="memorise", color="var(--blue)", title="MEMORISE", ko="메모라이즈", per="25.03 — 25.06",
+         type="졸업작품, 3명", thumb="mem-7.webp",
+         summary="손글씨 수식을 인식하고 계산까지 해 주는 Android 필기 앱",
+         tags=["Kotlin", "ML Kit", "Mathpix API", "SymPy", "Amazon S3", "Amazon Cognito"]),
     dict(slug="fridge", color="var(--green)", title="모바일 스마트 냉장고", ko="SmartFridge", per="24.09 — 24.12",
          type="캡스톤, 4명", thumb="fr-3.webp",
          summary="사진으로 식재료를 등록하고 가진 재료로 레시피를 추천하는 Android 앱",
@@ -121,8 +121,8 @@ def PHOTO(r):
 
 FEATURED = [
  ("holo", "holo-1.webp", "Android 앱 · 공공데이터 가공", "음식점 인허가 CSV를 Python으로 정제하고 좌표를 변환해 지도에 올렸고, 면적·지하철 혼잡도·카테고리로 혼밥 점수를 계산했습니다."),
- ("memorise", "mem-7.webp", "Android 앱 구조 · S3·Cognito 연동", "Kotlin으로 앱 구조를 잡고 PDF 필기와 파일 관리를 만들었으며, S3 저장과 Cognito 로그인을 연동했습니다."),
  ("waguwagu", "wagu-4.webp", "Backend · Frontend · DB Migration", "Redis 락으로 여러 Pod의 중복 매칭을 막고, heartbeat와 watchdog으로 끊긴 플레이어 세션을 복구했습니다. 매칭 VPC·RDS·ElastiCache 등을 CloudFormation으로 작성했습니다."),
+ ("memorise", "mem-7.webp", "Android 앱 구조 · S3·Cognito 연동", "Kotlin으로 앱 구조를 잡고 PDF 필기와 파일 관리를 만들었으며, S3 저장과 Cognito 로그인을 연동했습니다."),
 ]
 def feat():
     out = []
@@ -235,8 +235,8 @@ page("experience.html", f"교육 및 활동 · {NAME} 포트폴리오", """
 -->
 <p class="sec">PROJECTS</p>
 <div class="ent"><div class="per">2026</div><div><h3><a href="projects/holo.html">HOLO in Seoul</a></h3><p>서울 열린데이터광장 공모전 제출작 · 2인</p></div></div>
-<div class="ent"><div class="per">25.03 — 25.06</div><div><h3><a href="projects/memorise.html">MEMORISE</a></h3><p>컴퓨터공학과 졸업작품 · 3인</p></div></div>
 <div class="ent"><div class="per">25.12 — 26.01</div><div><h3><a href="projects/waguwagu.html">waguwagu</a></h3><p>멋쟁이사자처럼 클라우드 4기 최종 프로젝트 · 4인</p></div></div>
+<div class="ent"><div class="per">25.03 — 25.06</div><div><h3><a href="projects/memorise.html">MEMORISE</a></h3><p>컴퓨터공학과 졸업작품 · 3인</p></div></div>
 <div class="ent"><div class="per">24.09 — 24.12</div><div><h3><a href="projects/fridge.html">모바일 스마트 냉장고</a></h3><p>캡스톤 · 4인</p></div></div>
 """, "exp", "송민지의 학력, 교육, 프로젝트 이력", "교육 및 활동")
 
